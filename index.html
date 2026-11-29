@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enéias | Portfólio</title>
+<meta name="description" content="Enéias cria aplicativos e projetos para facilitar o dia a dia. Enéias builds apps and projects that make everyday life easier.">
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --text:#1f2328; --muted:#59636e; --accent:#0969da; --line:#d1d9e0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#9198a1; --accent:#4493f8; --line:#30363d; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 16px; }
+  header { text-align:center; margin-bottom:32px; }
+  header img { width:120px; height:120px; border-radius:50%; border:3px solid var(--line); }
+  h1 { margin:16px 0 4px; font-size:2rem; }
+  .tag { color:var(--muted); margin:0; }
+  .lang { display:flex; justify-content:center; gap:8px; margin:20px 0 0; }
+  .lang button { border:1px solid var(--line); background:var(--card); color:var(--text); padding:6px 14px; border-radius:20px; cursor:pointer; font:inherit; }
+  .lang button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:20px; }
+  h2 { margin-top:0; font-size:1.25rem; }
+  ul { padding-left:20px; margin:0; }
+  a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; }
+  .btns a { text-decoration:none; border:1px solid var(--line); padding:8px 14px; border-radius:8px; }
+  footer { text-align:center; color:var(--muted); font-size:.9rem; margin-top:32px; }
+  [data-lang] { display:none; }
+  html[lang="pt-BR"] [data-lang="pt"], html[lang="en"] [data-lang="en"] { display:block; }
+  html[lang="pt-BR"] li[data-lang="pt"], html[lang="en"] li[data-lang="en"] { display:list-item; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="https://github.com/eneias-aragao.png" alt="Foto de Enéias">
+    <h1>Enéias</h1>
+    <p class="tag" data-lang="pt">Crio aplicativos e projetos para facilitar a vida</p>
+    <p class="tag" data-lang="en">I build apps and projects that make life easier</p>
+    <div class="lang">
+      <button type="button" id="bt-pt" aria-pressed="true">Português</button>
+      <button type="button" id="bt-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section>
+    <h2 data-lang="pt">Sobre mim</h2>
+    <h2 data-lang="en">About me</h2>
+    <p data-lang="pt">Programar é o meu hobby. Quando algo na minha rotina pode ficar mais simples, eu procuro construir a minha própria solução, mesmo que já exista algo parecido. Gosto de ter a ideia, planejar e colocar em prática.</p>
+    <p data-lang="en">Coding is my hobby. Whenever something in my routine could be simpler, I build my own solution, even if something similar already exists. I enjoy coming up with the idea, planning it, and making it real.</p>
+  </section>
+
+  <section>
+    <h2 data-lang="pt">O que eu faço</h2>
+    <h2 data-lang="en">What I do</h2>
+    <ul>
+      <li data-lang="pt">💡 Transformo problemas do dia a dia em soluções práticas</li>
+      <li data-lang="pt">🛠️ Desenvolvo aplicativos, automações e pequenos projetos</li>
+      <li data-lang="pt">🌱 Estou sempre aprendendo coisas novas</li>
+      <li data-lang="en">💡 I turn everyday problems into practical solutions</li>
+      <li data-lang="en">🛠️ I build apps, automations and small projects</li>
+      <li data-lang="en">🌱 Always learning something new</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-lang="pt">Projetos</h2>
+    <h2 data-lang="en">Projects</h2>
+    <p data-lang="pt">Meus projetos ficam no GitHub. Novos projetos aparecem lá conforme eu crio.</p>
+    <p data-lang="en">My projects live on GitHub. New ones show up there as I build them.</p>
+    <div class="btns">
+      <a href="https://github.com/eneias-aragao?tab=repositories">📁 Ver projetos | See projects</a>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-lang="pt">Contato</h2>
+    <h2 data-lang="en">Contact</h2>
+    <div class="btns">
+      <a href="mailto:eneias.r.aragao@gmail.com">✉️ eneias.r.aragao@gmail.com</a>
+      <a href="https://github.com/eneias-aragao">🐙 GitHub</a>
+    </div>
+  </section>
+
+  <footer>© Enéias</footer>
+</div>
+<script>
+  function setLang(l){
+    document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
+    document.getElementById('bt-pt').setAttribute('aria-pressed', l !== 'en');
+    document.getElementById('bt-en').setAttribute('aria-pressed', l === 'en');
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  document.getElementById('bt-pt').onclick = function(){ setLang('pt'); };
+  document.getElementById('bt-en').onclick = function(){ setLang('en'); };
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en'));
+</script>
+</body>
+</html>
